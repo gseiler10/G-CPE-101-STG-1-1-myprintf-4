@@ -6,13 +6,6 @@
 */
 
 #include "my.h"
-
-/*
-** EPITECH PROJECT, 2025
-** my_putfloat
-** File description:
-** my_putfloat
-*/
 #include <stdio.h>
 #include <unistd.h>
 
