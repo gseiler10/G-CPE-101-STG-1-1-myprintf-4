@@ -30,5 +30,7 @@ int my_is_flag(char c);
 void apply_prefix(char spec, const char *flags);
 void apply_sign(int nb, const char *flags);
 int is_flag(const char *flags, char c);
+int handle_format(char spec, va_list args, const char *flags);
+void handle_percent_case(const char *format, int *i, va_list args);
 
 #endif
