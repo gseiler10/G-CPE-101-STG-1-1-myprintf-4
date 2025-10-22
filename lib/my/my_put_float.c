@@ -7,27 +7,36 @@
 
 #include "my.h"
 
+/*
+** EPITECH PROJECT, 2025
+** my_putfloat
+** File description:
+** my_putfloat
+*/
+#include <stdio.h>
+#include <unistd.h>
+
 void my_put_float(double f, int precision)
 {
-  int i;
- 
-  i = f;
-  my_put_nbr(f);
-  f = f - i;
-  my_putchar('.');
-  if (f < 0)
-    f = f * -1;
-  while (precision > 1)
+    int i;
+
+    i = f;
+    my_put_nbr(f);
+    f = f - i;
+    my_putchar('.');
+    if (f < 0)
+        f = f * -1;
+    while (precision > 1)
     {
-      f = f * 10;
-      i = f;
-      my_put_nbr(i);
-      f = f - i;
-      precision--;
+        f = f * 10;
+        i = f;
+        my_put_nbr(i);
+        f = f - i;
+        precision--;
     }
-  f = f * 10;
-  i = f;
-  if ((f - i) * 10 >= 5)
-      i++;
-  my_put_nbr(i);
+    f = f * 10;
+    i = f;
+    if ((f - i) * 10 >= 5)
+        i++;
+    my_put_nbr(i);
 }

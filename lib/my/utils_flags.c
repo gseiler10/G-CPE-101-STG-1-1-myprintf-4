@@ -10,7 +10,7 @@
 int my_is_flag(char c)
 {
     return (c == '+' || c == '-' || c == '0' ||
-            c == ' ' || c == '#');
+        c == ' ' || c == '#');
 }
 
 int is_flag(const char *flags, char c)

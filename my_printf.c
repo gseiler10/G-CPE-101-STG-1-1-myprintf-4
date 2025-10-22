@@ -4,12 +4,8 @@
 ** File description:
 ** test
 */
-
 #include "my.h"
 #include <stdarg.h>
-
-static int handle_format(char spec, va_list args, const char *flags);
-static void handle_percent_case(const char *format, int *i, va_list args);
 
 int my_printf(const char *format, ...)
 {

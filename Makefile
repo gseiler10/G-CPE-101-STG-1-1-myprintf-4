@@ -5,11 +5,14 @@
 ## test
 ##
 
-NAME    =    libmy.a
+NAME = my_printf
+LIBNAME = libmy.a
 
-SRC    =    lib/my/my_printf.c                \
-	lib/my/handle_format.c           \
-        lib/my/print_int.c                \
+SRC = my_printf.c \
+      main.c
+
+LIBSRC =	lib/my/handle_format.c           \
+	lib/my/print_int.c                \
         lib/my/print_str_char.c            \
         lib/my/print_base.c                  \
         lib/my/print_pointer.c                \
@@ -23,20 +26,26 @@ SRC    =    lib/my/my_printf.c                \
         lib/my/my_put_nbr.c                \
         lib/my/my_strlen.c
 
-OBJ    =    $(SRC:.c=.o)
+OBJ = $(SRC:.c=.o)
+LIBOBJ = $(LIBSRC:.c=.o)
 
-CFLAGS    =    -W -Wall -Wextra -Iinclude 
+CFLAGS = -Wall -Wextra -Iinclude
 
-all: $(NAME)
+all: $(LIBNAME) $(NAME)
 
-$(NAME): $(OBJ)
-	ar rc $(NAME) $(OBJ)
+$(LIBNAME): $(LIBOBJ)
+	ar rc $(LIBNAME) $(LIBOBJ)
+	ranlib $(LIBNAME)
+
+$(NAME): $(OBJ) $(LIBNAME)
+	epiclang  $(OBJ) -L. -lmy $(CFLAGS)
 
 clean:
 	rm -f $(OBJ)
+	rm -f $(LIBOBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(LIBNAME)
 
 re: fclean all
 
