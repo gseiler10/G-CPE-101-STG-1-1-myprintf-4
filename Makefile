@@ -10,15 +10,15 @@ LIBNAME = libmy.a
 
 SRC = main.c
 
-LIBSRC =	lib/my/handle_format.c           \
+LIBSRC =	lib/my/handle_format.c   \
 	lib/my/print_int.c                \
-      lib/my/print_str_char.c            \
-      lib/my/print_base.c                  \
-      lib/my/print_pointer.c                \
-      lib/my/print_float.c                   \
-      lib/my/utils_flags.c            \
-      lib/my/my_put_unsigned.c        \
-      lib/my/my_putnbr_base.c            \
+      lib/my/print_str_char.c              \
+      lib/my/print_base.c                   \
+      lib/my/print_pointer.c                 \
+      lib/my/print_float.c                    \
+      lib/my/utils_flags.c                     \
+      lib/my/my_put_unsigned.c                  \
+      lib/my/my_putnbr_base.c                    \
       lib/my/my_put_float.c            \
       lib/my/my_putchar.c                \
       lib/my/my_putstr.c                \
@@ -31,7 +31,7 @@ LIBOBJ = $(LIBSRC:.c=.o)
 
 CFLAGS = -Wall -Wextra -Iinclude
 
-all: $(LIBNAME)
+all: $(LIBNAME) 
 
 $(LIBNAME): $(LIBOBJ)
 	ar rc $(LIBNAME) $(LIBOBJ)
@@ -49,4 +49,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re test
