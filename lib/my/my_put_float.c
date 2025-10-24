@@ -11,20 +11,23 @@
 
 void my_put_float(double f, int precision)
 {
-    int i;
-    double temp_f;
+    int i = f;
 
-    i = (int)f;
-    temp_f = f - i;
-    my_put_nbr(i);
+    my_put_nbr(f);
+    f = f - i;
     my_putchar('.');
-    if (temp_f < 0)
-        temp_f *= -1;
-    while (precision > 0) {
-        temp_f *= 10;
-        i = (int)temp_f;
+    if (f < 0)
+        f = f * -1;
+    while (precision > 1) {
+        f = f * 10;
+        i = f;
         my_put_nbr(i);
-        temp_f -= i;
+        f = f - i;
         precision--;
     }
+    f = f * 10;
+    i = f;
+    if ((f - i) * 10 >= 5)
+        i++;
+    my_put_nbr(i);
 }
