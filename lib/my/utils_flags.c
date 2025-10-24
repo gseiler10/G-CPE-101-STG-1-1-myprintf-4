@@ -26,8 +26,9 @@ void apply_sign(int nb, const char *flags)
     if (nb >= 0) {
         if (is_flag(flags, '+'))
             my_putchar('+');
-        else if (is_flag(flags, ' '))
+        if (is_flag(flags, ' '))
             my_putchar(' ');
-    } else
-        my_putchar('-');
+        if (is_flag(flags, '-'))
+            my_putchar('-');
+    }
 }

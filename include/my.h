@@ -32,5 +32,15 @@ void apply_sign(int nb, const char *flags);
 int is_flag(const char *flags, char c);
 int handle_format(char spec, va_list args, const char *flags);
 void handle_percent_case(const char *format, int *i, va_list args);
+void print_int(va_list, const char *);
+void print_str(va_list, const char *);
+void print_char(va_list, const char *);
+void print_unsigned(va_list, const char *);
+void print_hex_lower(va_list, const char *);
+void print_hex_upper(va_list, const char *);
+void print_octal(va_list, const char *);
+void print_pointer(va_list, const char *);
+void print_float(va_list, const char *);
+void print_percent(va_list, const char *);
 
 #endif

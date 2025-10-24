@@ -9,8 +9,10 @@
 
 void print_pointer(va_list args, const char *flags)
 {
+    void *ptr;
+
     (void)flags;
-    void *ptr = va_arg(args, void *);
+    ptr = va_arg(args, void *);
     if (!ptr) {
         my_putstr("(nil)");
         return;

@@ -4,7 +4,7 @@
 ** File description:
 ** test
 */
-#include "my.h"
+#include "./include/my.h"
 #include <stdarg.h>
 
 int my_printf(const char *format, ...)

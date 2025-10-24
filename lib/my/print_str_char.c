@@ -9,8 +9,10 @@
 
 void print_str(va_list args, const char *flags)
 {
+    char *s;
+
     (void)flags;
-    char *s = va_arg(args, char *);
+    s = va_arg(args, char *);
     if (!s)
         my_putstr("(null)");
     else

@@ -8,17 +8,6 @@
 #include <stdlib.h>
 #include "my.h"
 
-void print_int(va_list, const char *);
-void print_str(va_list, const char *);
-void print_char(va_list, const char *);
-void print_unsigned(va_list, const char *);
-void print_hex_lower(va_list, const char *);
-void print_hex_upper(va_list, const char *);
-void print_octal(va_list, const char *);
-void print_pointer(va_list, const char *);
-void print_float(va_list, const char *);
-void print_percent(va_list, const char *);
-
 static const format_t formats[] = {
     {'d', print_int}, {'i', print_int}, {'s', print_str},
     {'c', print_char}, {'u', print_unsigned}, {'x', print_hex_lower},
@@ -44,7 +33,8 @@ void handle_percent_case(const char *format, int *i, va_list args)
 
     (*i)++;
     while (my_is_flag(format[*i])) {
-        flags[j++] = format[*i];
+        flags[j] = format[*i];
+        j++;
         (*i)++;
     }
     flags[j] = '\0';
